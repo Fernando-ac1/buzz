@@ -642,8 +642,8 @@ pub struct AcpRuntimeCatalogEntry {
     pub provider_env_var: Option<String>,
     /// Environment variable used to apply thinking effort, when supported.
     pub thinking_env_var: Option<String>,
-    /// Canonical effort values (`off|low|medium|high|max` for Goose; `None` for per-model harnesses).
-    pub accepted_effort_values: Option<Vec<String>>,
+    pub accepted_effort_values: Option<Vec<String>>, // Goose `off|low|medium|high|max`; `None` for per-model harnesses.
+    pub effort_aliases: Option<Vec<(String, String)>>, // `(alias, canonical)` from `EffortNormalization::aliases`; `None` when no static vocabulary.
     pub max_tokens_env_var: Option<String>,
     pub context_limit_env_var: Option<String>,
     pub max_rounds_env_var: Option<String>,
